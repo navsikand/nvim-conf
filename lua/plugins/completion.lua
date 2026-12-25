@@ -166,19 +166,26 @@ return {
         python = { 'ruff_format', 'ruff_fix' },
         typescript = { 'prettier' },
         typescriptreact = { 'prettier' },
+        lean = { 'lean_fmt' },
         rust = { 'rustfmt' },
-
-        formatters = {
-          ruff_format = {
-            command = 'ruff',
-            args = { 'format', '--stdin-filename', '$FILENAME', '-' },
-            stdin = true,
-          },
-          ruff_fix = {
-            command = 'ruff',
-            args = { 'check', '--fix', '--stdin-filename', '$FILENAME', '-' },
-            stdin = true,
-          },
+      },
+      formatters = {
+        lean_fmt = {
+          command = 'lean-fmt',
+          args = { 'format', '-', '--stdin-filename', '$FILENAME' },
+          cwd = function(_, ctx)
+            return vim.fs.root(ctx.dirname, { 'lakefile.toml', 'lakefile.lean', 'lean-toolchain' }) or ctx.dirname
+          end,
+        },
+        ruff_format = {
+          command = 'ruff',
+          args = { 'format', '--stdin-filename', '$FILENAME', '-' },
+          stdin = true,
+        },
+        ruff_fix = {
+          command = 'ruff',
+          args = { 'check', '--fix', '--stdin-filename', '$FILENAME', '-' },
+          stdin = true,
         },
       },
     },
