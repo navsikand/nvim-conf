@@ -9,6 +9,13 @@ local M = {}
 M.capabilities = vim.lsp.protocol.make_client_capabilities()
 M.capabilities = vim.tbl_deep_extend('force', M.capabilities, require('cmp_nvim_lsp').default_capabilities())
 
+-- Inline diagnostics similar to VS Code's squiggles + message.
+vim.diagnostic.config {
+  severity_sort = true,
+  update_in_insert = true,
+  virtual_text = { spacing = 4, source = true },
+  float = { border = 'rounded', source = true },
+}
 -- Change diagnostic symbols in the sign column (gutter)
 -- if vim.g.have_nerd_font then
 --   local signs = { ERROR = '', WARN = '', INFO = '', HINT = '' }

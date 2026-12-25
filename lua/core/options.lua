@@ -2,10 +2,13 @@
 -- See `:help mapleader`
 --  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
 vim.g.mapleader = ' '
-vim.g.maplocalleader = ' '
+vim.g.maplocalleader = ',' -- buffer-local plugins (lean.nvim) use `,`; keeps <Space> maps free
 
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
+
+-- Rounded borders for LSP hover/documentation and floats (Lean interactive hover)
+vim.o.winborder = 'rounded'
 
 -- [[ Setting options ]]
 -- See `:help vim.opt`

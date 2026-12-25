@@ -5,8 +5,6 @@
 --  See `:help hlsearch`
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
--- Diagnostic keymaps
-vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
 -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
@@ -44,12 +42,9 @@ vim.keymap.set('n', '<M-l>', '<C-w><C-l>', { desc = 'Move focus to the right win
 vim.keymap.set('n', '<M-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '<M-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
-vim.api.nvim_set_keymap('n', '<C-b>', ':NvimTreeToggle<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<C-S>', ':w<CR>', { noremap = true, silent = true })
+vim.keymap.set('n', '<C-b>', '<cmd>NvimTreeToggle<CR>', { desc = 'Toggle file tree' })
 
--- Better file operations
-vim.keymap.set('n', '<leader>ww', '<C-W>p', { desc = '[W]indow: Focus previous' })
-vim.keymap.set('n', '<leader>wd', '<C-W>c', { desc = '[W]indow: [D]elete' })
+-- Alternative split shortcuts
 vim.keymap.set('n', '<leader>-', '<C-W>s', { desc = 'Split horizontally' })
 vim.keymap.set('n', '<leader>|', '<C-W>v', { desc = 'Split vertically' })
 
@@ -66,11 +61,11 @@ vim.keymap.set('n', '[B', '<cmd>bfirst<cr>', { desc = 'First buffer' })
 vim.keymap.set('n', ']B', '<cmd>blast<cr>', { desc = 'Last buffer' })
 
 -- Tab and shift-tab for folding and indentation
-vim.api.nvim_set_keymap('n', '<Tab>', 'za', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('i', '<Tab>', '<C-T>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('i', '<S-Tab>', '<C-D>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('v', '<Tab>', '>gv', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('v', '<S-Tab>', '<gv', { noremap = true, silent = true })
+vim.keymap.set('n', '<Tab>', 'za', { desc = 'Toggle fold' })
+vim.keymap.set('i', '<Tab>', '<C-T>', { desc = 'Indent' })
+vim.keymap.set('i', '<S-Tab>', '<C-D>', { desc = 'Dedent' })
+vim.keymap.set('v', '<Tab>', '>gv', { desc = 'Indent selection' })
+vim.keymap.set('v', '<S-Tab>', '<gv', { desc = 'Dedent selection' })
 
 -- Delete word in insert mode
 vim.keymap.set('i', '<C-BS>', '<C-w>', { noremap = true, silent = true })
@@ -100,8 +95,6 @@ vim.keymap.set('v', '<M-S-Down>', ":m '>+1<CR>gv=gv", { desc = 'Move selection d
 -- vim.keymap.set('v', '<leader>k', ":m '<-2<CR>gv=gv", { desc = 'Move selection up' })
 -- vim.keymap.set('v', '<leader>j', ":m '>+1<CR>gv=gv", { desc = 'Move selection down' })
 
--- Clear search highlight on ESC (already there but improved)
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>', { desc = 'Clear search highlights' })
 
 -- Better yank and paste
 vim.keymap.set('n', '<leader>y', '"+y', { desc = '[Y]ank to system clipboard' })

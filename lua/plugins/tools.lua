@@ -157,21 +157,6 @@ return {
     },
   },
 
-  -- Better terminal integration
-  {
-    'numToStr/FTerm.nvim',
-    config = function()
-      require('FTerm').setup {
-        border = 'single',
-        dimensions = {
-          height = 0.9,
-          width = 0.9,
-        },
-      }
-      vim.keymap.set('n', '<A-i>', '<CMD>lua require("FTerm").toggle()<CR>', { desc = 'Toggle floating terminal' })
-      vim.keymap.set('t', '<A-i>', '<C-\\><C-n><CMD>lua require("FTerm").toggle()<CR>', { desc = 'Toggle floating terminal' })
-    end,
-  },
 
   -- Enhanced navigation
   {
@@ -180,9 +165,9 @@ return {
       require('hop').setup {
         keys = 'etovxqpdygfblzhckisuran',
       }
-      vim.keymap.set('n', '<leader>hw', '<cmd>HopWord<cr>', { desc = '[H]op [W]ord navigation' })
-      vim.keymap.set('n', '<leader>hl', '<cmd>HopLine<cr>', { desc = '[H]op [L]ine navigation' })
-      vim.keymap.set('n', '<leader>hc', '<cmd>HopChar1<cr>', { desc = '[H]op [C]haracter navigation' })
+      vim.keymap.set('n', '<leader>jw', '<cmd>HopWord<cr>', { desc = '[J]ump [W]ord' })
+      vim.keymap.set('n', '<leader>jl', '<cmd>HopLine<cr>', { desc = '[J]ump [L]ine' })
+      vim.keymap.set('n', '<leader>jc', '<cmd>HopChar1<cr>', { desc = '[J]ump [C]haracter' })
     end,
   },
 

@@ -17,6 +17,14 @@ M.on_attach = function(event)
     vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = 'LSP: ' .. desc })
   end
 
+  local client = vim.lsp.get_client_by_id(event.data.client_id)
+
+  -- Lean has no Tree-sitter parser; semantic tokens provide full syntax colours.
+  if client and client.name == 'leanls' and client.server_capabilities.semanticTokensProvider then
+    vim.lsp.semantic_tokens.enable(true, { bufnr = event.buf, client_id = client.id })
+  end
+
+
   -- Jump to the definition of the word under your cursor.
   --  This is where a variable was first declared, or where a function is defined, etc.
   --  To jump back, press <C-t>.
@@ -40,7 +48,7 @@ M.on_attach = function(event)
 
   -- Fuzzy find all the symbols in your current workspace.
   --  Similar to document symbols, except searches over your entire project.
-  map('<leader>ws', require('telescope.builtin').lsp_dynamic_workspace_symbols, '[W]orkspace [S]ymbols')
+  map('<leader>sW', require('telescope.builtin').lsp_dynamic_workspace_symbols, '[S]earch [W]orkspace Symbols')
 
   -- Rename the variable under your cursor.
   --  Most Language Servers support renaming across files, etc.
@@ -48,7 +56,14 @@ M.on_attach = function(event)
 
   -- Execute a code action, usually your cursor needs to be on top of an error
   -- or a suggestion from your LSP for this to activate.
-  map('<leader>ca', vim.lsp.buf.code_action, '[C]ode [A]ction', { 'n', 'x' })
+  map('<leader>ca', function()
+    local ok, ap = pcall(require, 'actions-preview')
+    if ok then
+      ap.code_actions()
+    else
+      vim.lsp.buf.code_action()
+    end
+  end, '[C]ode [A]ction', { 'n', 'x' })
 
   -- WARN: This is not Goto Definition, this is Goto Declaration.
   --  For example, in C this would take you to the header.
@@ -67,27 +82,17 @@ M.on_attach = function(event)
 
   -- Signature help and hover documentation
   map('<C-k>', vim.lsp.buf.signature_help, '[S]ignature [H]elp')
-  map('K', vim.lsp.buf.hover, '[H]over documentation')
+  -- lean.nvim provides an interactive hover on K; don't clobber it for leanls.
+  if client and client.name ~= 'leanls' then
+    map('K', vim.lsp.buf.hover, '[H]over documentation')
+  end
 
-  -- Formatting and code actions
-  map('<leader>f', function()
-    vim.lsp.buf.format { async = true }
-  end, '[F]ormat buffer')
-  map('<leader>qf', vim.lsp.buf.code_action, '[Q]uick [F]ix')
-
-  -- Enhanced code actions in visual mode
-  map('<leader>ca', vim.lsp.buf.code_action, '[C]ode [A]ction', { 'v', 'n' })
-
-  -- Remove duplicate <leader>ca mapping from actions-preview plugin
-  -- This was causing the conflict with the handler's mapping
-  -- The plugin's mapping is now redundant since we have better mappings
 
   -- The following two autocommands are used to highlight references of the
   -- word under your cursor when your cursor rests there for a little while.
   --    See `:help CursorHold` for information about when this is executed
   --
   -- When you move your cursor, the highlights will be cleared (the second autocommand).
-  local client = vim.lsp.get_client_by_id(event.data.client_id)
   if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
     local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
     vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {

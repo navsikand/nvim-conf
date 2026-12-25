@@ -25,24 +25,3 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
--- Python LSP configuration for uv virtual environments
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = 'python',
-  callback = function()
-    -- Check if we have a .venv directory in the project root
-    local venv_path = vim.fn.finddir('.venv', vim.fn.getcwd() .. ';')
-    if venv_path ~= '' then
-      local python_path = venv_path .. '/bin/python'
-      if vim.fn.executable(python_path) == 1 then
-        -- Wait a bit for LSP to start, then set Python path
-        vim.defer_fn(function()
-          vim.cmd('LspPyrightSetPythonPath ' .. python_path)
-          print("Using Python from: " .. python_path)
-        end, 1000)
-      end
-    end
-  end,
-})
-
--- Load Python LSP setup
-require('python-setup')

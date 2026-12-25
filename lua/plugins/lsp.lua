@@ -108,8 +108,7 @@ return {
       vim.list_extend(ensure_installed, {
         'stylua',
         'ruff',
-        'black',
-        'isort',
+        'prettier',
         'basedpyright',
         'debugpy',
       })

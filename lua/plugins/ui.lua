@@ -99,31 +99,25 @@ return {
   {
     'nvim-lualine/lualine.nvim',
     dependencies = { 'nvim-tree/nvim-web-devicons' },
-    opts = {},
-    config = function()
-      local function getWords()
-        if vim.bo.filetype == 'md' or vim.bo.filetype == 'txt' or vim.bo.filetype == 'markdown' then
-          if vim.fn.wordcount().visual_words == 1 then
-            return tostring(vim.fn.wordcount().visual_words) .. ' word'
-          elseif not (vim.fn.wordcount().visual_words == nil) then
-            return tostring(vim.fn.wordcount().visual_words) .. ' words'
-          else
-            return tostring(vim.fn.wordcount().words) .. ' words'
-          end
-        else
-          return ''
-        end
-      end
-
-      -- local noirbuddy_lualine = require 'noirbuddy.plugins.lualine'
-      -- require('lualine').setup {
-      --   options = {
-      --     theme = noirbuddy_lualine.theme,
-      --   },
-      --   sections = noirbuddy_lualine.sections,
-      --   inactive_sections = noirbuddy_lualine.inactive_sections,
-      -- }
-    end,
+    opts = {
+      sections = {
+        lualine_x = {
+          'diagnostics',
+          function()
+            local ft = vim.bo.filetype
+            if ft ~= 'markdown' and ft ~= 'txt' then
+              return ''
+            end
+            local wc = vim.fn.wordcount()
+            local words = (wc.visual_words and wc.visual_words > 0) and wc.visual_words or wc.words
+            return tostring(words) .. (words == 1 and ' word' or ' words')
+          end,
+          'encoding',
+          'fileformat',
+          'filetype',
+        },
+      },
+    },
   },
 
   -- Bufferline
@@ -133,9 +127,9 @@ return {
     config = function()
       require('bufferline').setup {}
       -- Map keys to cycle through buffers with Bufferline
-      vim.api.nvim_set_keymap('n', '<C-Tab>', ':BufferLineCycleNext<CR>', { noremap = true, silent = true })
-      vim.api.nvim_set_keymap('n', '<C-S-Tab>', ':BufferLineCyclePrev<CR>', { noremap = true, silent = true })
-      vim.api.nvim_set_keymap('n', '<leader>x', ':bdelete<CR>', { noremap = true, silent = true })
+      vim.keymap.set('n', '<C-Tab>', '<cmd>BufferLineCycleNext<CR>', { desc = 'Next buffer' })
+      vim.keymap.set('n', '<C-S-Tab>', '<cmd>BufferLineCyclePrev<CR>', { desc = 'Previous buffer' })
+      vim.keymap.set('n', '<leader>x', '<cmd>bdelete<CR>', { desc = 'Delete buffer' })
     end,
   },
 
@@ -217,16 +211,17 @@ return {
       -- Document existing key chains
       spec = {
         { '<leader>c', group = '[C]ode', mode = { 'n', 'x' } },
-        { '<leader>d', group = '[D]ocument' },
+        { '<leader>d', group = '[D]ocument / [D]ebug', mode = { 'n', 'v' } },
         { '<leader>r', group = '[R]ename' },
         { '<leader>s', group = '[S]earch' },
-        { '<leader>w', group = '[W]orkspace' },
+        { '<leader>w', group = '[W]indow / [W]rite' },
         { '<leader>t', group = '[T]oggle' },
         { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
+        { '<leader>j', group = '[J]ump' },
         { '<leader>q', group = '[Q]uit' },
         { '<leader>b', group = '[B]uffer' },
         { '<leader>y', group = '[Y]ank' },
-        { '<leader>h', group = '[H]op', mode = 'n' },
+        { ',', group = 'Lean (localleader)' },
       },
     },
   },

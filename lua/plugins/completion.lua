@@ -168,22 +168,14 @@ return {
 
         formatters = {
           ruff_format = {
-            command = './.venv/bin/ruff',
+            command = 'ruff',
             args = { 'format', '--stdin-filename', '$FILENAME', '-' },
             stdin = true,
           },
           ruff_fix = {
-            command = './.venv/bin/ruff',
+            command = 'ruff',
             args = { 'check', '--fix', '--stdin-filename', '$FILENAME', '-' },
             stdin = true,
-          },
-          isort = {
-            prepend_args = { '--profile', 'black' }, -- make isort match black style
-          },
-          black = {
-            -- Example: use a project-local venv if available
-            env = { PYTHONBREAKPOINT = '0' },
-            command = './.venv/bin/black',
           },
         },
       },
