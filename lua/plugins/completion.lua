@@ -42,6 +42,7 @@ return {
       local luasnip = require 'luasnip'
       luasnip.config.setup {}
 
+      cmp.register_source('lean_abbr', require('cmp_lean_abbr'))
       cmp.setup {
         snippet = {
           expand = function(args)
@@ -112,6 +113,7 @@ return {
           { name = 'nvim_lsp' },
           { name = 'luasnip' },
           { name = 'path' },
+          { name = 'lean_abbr', keyword_length = 2 },
         },
       }
     end,
